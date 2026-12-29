@@ -1,0 +1,13 @@
+{
+  "services": [
+    {"id": "jellyfin", "name": "Jellyfin", "about": "Movies and shows", "url": "https://tv.spydie.net/health"},
+    {"id": "audiobookshelf", "name": "Audiobookshelf", "about": "Audiobooks", "url": "https://books.spydie.net/healthcheck"},
+    {"id": "navidrome", "name": "Navidrome", "about": "Music", "url": "https://tunes.spydie.net/ping"},
+    {"id": "requests", "name": "Requests", "about": "Movie and show requests", "url": "https://rqst.spydie.net/api/v1/status"},
+    {"id": "readmeabook", "name": "ReadMeABook", "about": "Audiobook requests", "url": "https://rmab.spydie.net/api/health"},
+    {"id": "login", "name": "Sign-in", "about": "Your one login", "url": "https://spydie.net/-/health/live/"},
+    {"id": "invites", "name": "Invites", "about": "New accounts", "url": "https://invites.spydie.net/health"}
+  ],
+  "web_server": {"id": "web", "name": "Web server", "about": "Runs the websites"},
+  "home_file": "https://invites.spydie.net/static/jsons/home.dat"
+}
