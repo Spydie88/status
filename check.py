@@ -74,19 +74,22 @@ def main(path):
     web = any(answered for _, answered, *_ in results)
     record(data, "web", "up" if web else "down", None, "" if web else "Can't be reached")
 
-    # The storage server is never opened to the internet. The web server says how it is doing.
-    storage, home = "unknown", {}
+    # The machines at home are not checked from here. The web server says how they are doing.
+    home = {}
     if web:
         ok, _, _, _, body = ask(config["home_file"], tries=2, wait=5)
         try:
             home = json.loads(body) if ok else {}
-            fresh = now - datetime.fromisoformat(home["at"]) < timedelta(minutes=20)
-            if fresh and home.get("storage") in ("up", "down"):
-                storage = home["storage"]
+            if now - datetime.fromisoformat(home["at"]) > timedelta(minutes=20):
+                home = {}
         except (ValueError, KeyError, TypeError):
-            pass
-    if storage != "unknown" or "storage" in data["services"]:
-        record(data, "storage", storage, None, {"down": "Can't be reached", "unknown": "Can't check right now"}.get(storage, ""))
+            home = {}
+    for machine in config["home_servers"]:
+        state = home.get(machine["id"])
+        if state in ("up", "down"):
+            record(data, machine["id"], state, None, "Not answering" if state == "down" else "")
+        elif machine["id"] in data["services"]:
+            record(data, machine["id"], "unknown", None, "Can't check right now")
 
     json.dump(data, open(path, "w"), separators=(",", ":"))
     print({k: (v["state"], v["ms"], v["why"]) for k, v in data["services"].items()})
