@@ -133,7 +133,8 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     else if (!bad.length) { cls = 'up'; msg = 'Everything is up'; }
     else if (bad.length >= cfg.services.length) { cls = 'down'; msg = 'The Server is down'; }
     else { cls = 'some'; msg = bad.length === 1 ? bad[0] + ' is down' : bad.length === 2 ? bad.join(' and ') + ' are down' : bad.length + ' things are down'; }
-    now.className = 'now ' + cls; now.replaceChildren(document.createTextNode(msg), el('small', '', 'Checked ' + (age < 90000 ? 'just now' : span(age) + ' ago')));
+    now.className = 'now ' + cls; var tick = el('small'), at = new Date(data.checked); now.replaceChildren(document.createTextNode(msg), tick);
+    clearInterval(draw.t); var count = function () { var x = Date.now() - at; tick.textContent = 'Last checked ' + (x < 2000 ? 'just now' : x < 60000 ? Math.round(x / 1000) + ' seconds ago' : span(x) + ' ago'); }; count(); draw.t = setInterval(count, 1000);
     var past = [];
     Object.keys(names).forEach(function (k) { ((all[k] || {}).incidents || []).forEach(function (i) { past.push([k, i]); }); });
     past.sort(function (a, b) { return a[1].start < b[1].start ? 1 : -1; });

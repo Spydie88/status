@@ -7,16 +7,16 @@
       "url": "https://tv.spydie.net/health"
     },
     {
-      "id": "audiobookshelf",
-      "name": "Audiobookshelf",
-      "about": "Audiobooks",
-      "url": "https://books.spydie.net/healthcheck"
-    },
-    {
       "id": "navidrome",
       "name": "Navidrome",
       "about": "Music",
       "url": "https://tunes.spydie.net/ping"
+    },
+    {
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "about": "Audiobooks",
+      "url": "https://books.spydie.net/healthcheck"
     },
     {
       "id": "requests",
