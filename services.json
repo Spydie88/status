@@ -20,14 +20,14 @@
     },
     {
       "id": "requests",
-      "name": "Requests",
-      "about": "Movies and shows",
+      "name": "Seerr",
+      "about": "Request movies and TV shows",
       "url": "https://rqst.spydie.net/api/v1/status"
     },
     {
       "id": "readmeabook",
       "name": "ReadMeABook",
-      "about": "Audiobooks",
+      "about": "Request audiobooks",
       "url": "https://rmab.spydie.net/api/health"
     },
     {
