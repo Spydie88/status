@@ -44,8 +44,12 @@ dialog h3{margin:0;font-size:22px}dialog p{margin:4px 0 0;color:var(--dim)}dialo
 .past{list-style:none;margin:16px 0 0;padding:0}.past li{padding:11px 0;border-top:1px solid var(--line)}.past span{display:block;color:var(--dim);font-size:15px}
 dialog button{margin-top:16px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 @media(max-width:900px){.tile{flex-basis:calc(33.333% - 10px)}}
-@media(max-width:600px){main{padding:8px 12px;gap:clamp(8px,1.6vh,18px)}.grid{gap:8px}.end{display:none}.tile,#servers .tile{flex-basis:calc(33.333% - 6px);padding:8px 7px}.top{flex-direction:column;gap:3px;position:relative}.who{width:100%;text-align:center}.who span{display:none}.who b{font-size:13px}
-.state{position:absolute;top:0;right:0;font-size:0;gap:0}.tile .bars{height:5px;gap:1px}.tile .bars i:nth-child(-n+69){display:none}.links{gap:7px;flex-wrap:nowrap}.links>*{flex:1 1 0;padding:4px 6px;font-size:13px;line-height:1.2;text-align:center}.now{font-size:18px}.end{font-size:12px}}
+@media(max-width:600px){main{padding:10px 14px;gap:clamp(12px,2.6vh,26px)}.end,.tile .bars{display:none}.logo{font-size:clamp(38px,6.5vh,54px)}
+.now{padding:0 0 0 26px;background:none;border:0;font-size:22px;position:relative}.now:before{content:'';position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--none)}.now.up:before{background:var(--up)}.now.down:before{background:var(--down)}.now.some:before{background:var(--some)}.now small{margin-left:-26px}
+h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh,24px) 6px}.tile,#servers .tile{flex-basis:calc(33.333% - 4px);padding:0;background:none;border:0}
+.top{flex-direction:column;gap:7px;position:relative}.top>svg,.top>img{width:38px;height:38px}.who{width:100%;text-align:center}.who span{display:none}.who b{font-size:14px;font-weight:600}.tile.down b{color:var(--down)}
+.state{position:absolute;top:-2px;left:calc(50% + 16px);font-size:0;gap:0}.state i{width:12px;height:12px;box-shadow:0 0 0 3px var(--bg)}
+.links{gap:0;flex-wrap:nowrap;justify-content:space-around}.links>*,.links .main{border:0;background:none;color:var(--soft);padding:6px 4px;font-size:14px;line-height:1.25;text-align:center;max-width:34%}}
 @media(max-width:520px){dialog .bars i:nth-child(-n+45){display:none}}
 </style>
 </head>
