@@ -32,8 +32,8 @@
     },
     {
       "id": "login",
-      "name": "Sign-in",
-      "about": "Your one login",
+      "name": "Login server",
+      "about": "Signs you in",
       "url": "https://spydie.net/-/health/live/"
     },
     {
