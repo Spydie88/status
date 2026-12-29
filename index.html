@@ -23,7 +23,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h2{font-size:16px;margin:0 0 clamp(5px,1vh,10px);text-align:center;color:var(--dim)}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(7px,1.2vh,14px)}
 .tile{flex:0 0 calc(25% - 11px);min-width:0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(7px,1.3vh,14px) 14px;display:grid;gap:clamp(5px,1vh,10px)}
-#servers .tile{flex-basis:calc(33.333% - 10px)}
+
 .tile:hover{border-color:#4a545c}.tile.down{border-color:var(--down)}
 .top{display:flex;align-items:center;gap:10px;min-width:0}.top>svg,.top>img{width:28px;height:28px;flex:none;object-fit:contain}
 .who{flex:1;min-width:0;line-height:1.2}.who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who span{font-size:14px;color:var(--dim)}
@@ -46,7 +46,7 @@ dialog button{margin-top:16px;width:100%;min-height:46px;border-radius:12px;bord
 @media(max-width:900px){.tile{flex-basis:calc(33.333% - 10px)}}
 @media(max-width:600px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;height:100dvh;overflow-y:auto}main{padding:10px 14px;gap:clamp(12px,2.6vh,26px)}.end,.tile .bars{display:none}.logo{font-size:clamp(38px,6.5vh,54px)}
 .now{padding:0 0 0 26px;background:none;border:0;font-size:22px;position:relative}.now:before{content:'';position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--none)}.now.up:before{background:var(--up)}.now.down:before{background:var(--down)}.now.some:before{background:var(--some)}.now small{margin-left:-26px}
-h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh,24px) 6px}.tile,#servers .tile{flex-basis:calc(33.333% - 4px);padding:0;background:none;border:0}
+h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh,24px) 6px}.tile{flex-basis:calc(33.333% - 4px);padding:0;background:none;border:0}#servers{gap:6px 4px}#servers .tile{flex-basis:calc(25% - 3px)}#servers .who b{font-size:13px}
 .top{flex-direction:column;gap:7px;position:relative}.top>svg,.top>img{width:38px;height:38px}.who{width:100%;text-align:center}.who span{display:none}.who b{font-size:14px;font-weight:600}.tile.down b{color:var(--down)}
 .state{position:absolute;top:-2px;left:calc(50% + 16px);font-size:0;gap:0}.state i{width:12px;height:12px;box-shadow:0 0 0 3px var(--bg)}
 .links{gap:0;flex-wrap:nowrap;justify-content:space-around}.links>*,.links .main{border:0;background:none;color:var(--soft);padding:6px 4px;font-size:14px;line-height:1.25;text-align:center;max-width:34%}}
@@ -57,7 +57,8 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
 <main>
 <header><a class="logo" href="https://theserver.spydie.net/" aria-label="Go to The Server">The <b>Server</b></a><h1>The Server status</h1></header>
 <div class="now" id="now" role="status">Checking…</div>
-<section><h2>Services</h2><div class="grid" id="services"></div></section>
+<section><h2>Watch and listen</h2><div class="grid" id="media"></div></section>
+<section><h2>Requests and invites</h2><div class="grid" id="extras"></div></section>
 <section><h2>Servers</h2><div class="grid" id="servers"></div></section>
 <div class="links"><a class="main" href="https://tv.spydie.net/" target="_blank" rel="noopener">Open Jellyfin</a><a href="https://www.paypal.com/paypalme/spydie" target="_blank" rel="noopener">Help pay for the server</a><button type="button" id="pastbtn">Past problems</button></div>
 <p class="end" id="end"></p>
@@ -123,8 +124,8 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
   function pct(a, b) { var p = a / b * 100; return (p === 100 ? '100' : Math.min(99.9, Math.floor(p * 10) / 10)) + '%'; }
   function draw(cfg, data) {
     var all = data.services, bad = [], names = {};
-    $('services').replaceChildren.apply($('services'), cfg.services.map(function (i) { names[i.id] = i.name; return row(i, all[i.id]); }));
-    var servers = [cfg.web_server].concat(cfg.home_servers.filter(function (m) { return all[m.id]; }));
+    ['media', 'extras'].forEach(function (g) { $(g).replaceChildren.apply($(g), cfg.services.filter(function (i) { return i.group === g; }).map(function (i) { names[i.id] = i.name; return row(i, all[i.id]); })); });
+    var servers = [cfg.web_server].concat(cfg.services.filter(function (i) { return i.group === 'servers'; }), cfg.home_servers.filter(function (m) { return all[m.id]; }));
     servers.forEach(function (i) { names[i.id] = i.name; });
     $('servers').replaceChildren.apply($('servers'), servers.map(function (i) { return row(i, all[i.id]); }));
     Object.keys(names).forEach(function (k) { if (all[k] && all[k].state === 'down') bad.push(names[k]); });
@@ -134,7 +135,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     else if (bad.length >= cfg.services.length) { cls = 'down'; msg = 'The Server is down'; }
     else { cls = 'some'; msg = bad.length === 1 ? bad[0] + ' is down' : bad.length === 2 ? bad.join(' and ') + ' are down' : bad.length + ' things are down'; }
     now.className = 'now ' + cls; var tick = el('small'), at = new Date(data.checked); now.replaceChildren(document.createTextNode(msg), tick);
-    clearInterval(draw.t); var count = function () { var x = Date.now() - at; tick.textContent = 'Last checked ' + (x < 2000 ? 'just now' : x < 60000 ? Math.round(x / 1000) + ' seconds ago' : span(x) + ' ago'); }; count(); draw.t = setInterval(count, 1000);
+    clearInterval(draw.t); var count = function () { var x = Date.now() - at; tick.textContent = 'Last updated: ' + (x < 2000 ? 'just now' : x < 60000 ? Math.round(x / 1000) + ' seconds ago' : span(x) + ' ago'); }; count(); draw.t = setInterval(count, 1000);
     var past = [];
     Object.keys(names).forEach(function (k) { ((all[k] || {}).incidents || []).forEach(function (i) { past.push([k, i]); }); });
     past.sort(function (a, b) { return a[1].start < b[1].start ? 1 : -1; });

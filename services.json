@@ -4,43 +4,50 @@
       "id": "jellyfin",
       "name": "Jellyfin",
       "about": "Movies and series",
-      "url": "https://tv.spydie.net/health"
+      "url": "https://tv.spydie.net/health",
+      "group": "media"
     },
     {
       "id": "navidrome",
       "name": "Navidrome",
       "about": "Music",
-      "url": "https://tunes.spydie.net/ping"
+      "url": "https://tunes.spydie.net/ping",
+      "group": "media"
     },
     {
       "id": "audiobookshelf",
       "name": "Audiobookshelf",
       "about": "Audiobooks",
-      "url": "https://books.spydie.net/healthcheck"
+      "url": "https://books.spydie.net/healthcheck",
+      "group": "media"
     },
     {
       "id": "requests",
       "name": "Seerr",
       "about": "Request movies and series",
-      "url": "https://rqst.spydie.net/api/v1/status"
+      "url": "https://rqst.spydie.net/api/v1/status",
+      "group": "extras"
     },
     {
       "id": "readmeabook",
       "name": "ReadMeABook",
       "about": "Request audiobooks",
-      "url": "https://rmab.spydie.net/api/health"
+      "url": "https://rmab.spydie.net/api/health",
+      "group": "extras"
     },
     {
       "id": "login",
       "name": "Login server",
       "about": "Signs you in",
-      "url": "https://spydie.net/-/health/live/"
+      "url": "https://spydie.net/-/health/live/",
+      "group": "servers"
     },
     {
       "id": "invites",
       "name": "Invites",
       "about": "New accounts",
-      "url": "https://invites.spydie.net/health"
+      "url": "https://invites.spydie.net/health",
+      "group": "extras"
     }
   ],
   "web_server": {
@@ -59,6 +66,16 @@
       "id": "storage",
       "name": "Storage server",
       "about": "Holds all the media"
+    }
+  ],
+  "groups": [
+    {
+      "id": "media",
+      "name": "Watch and listen"
+    },
+    {
+      "id": "extras",
+      "name": "Requests and invites"
     }
   ]
 }
