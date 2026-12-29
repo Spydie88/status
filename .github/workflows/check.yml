@@ -1,7 +1,7 @@
 name: Check the server
 on:
   schedule:
-    # GitHub starts timed jobs late or skips some, so each one checks four times, five minutes apart.
+    # An outside timer starts most checks (workflow_dispatch). GitHub's own timer is the backup.
     - cron: "7,27,47 * * * *"
   push:
     branches: [main]
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - name: Check everything and save the result
@@ -25,15 +25,12 @@ jobs:
             git fetch -q origin data
             git show FETCH_HEAD:data.json > out/data.json
           fi
-          for turn in 1 2 3 4; do
-            python3 check.py out/data.json
-            ( cd out
-              rm -rf .git && git init -q -b data
-              git config user.name "status" && git config user.email "status@users.noreply.github.com"
-              git add data.json && git commit -qm "Latest check"
-              git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" data )
-            if [ "$turn" != 4 ]; then sleep 290; fi
-          done
+          python3 check.py out/data.json
+          cd out
+          rm -rf .git && git init -q -b data
+          git config user.name "status" && git config user.email "status@users.noreply.github.com"
+          git add data.json && git commit -qm "Latest check"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" data
       - name: Stay awake
         # GitHub stops timed jobs after 60 days without changes, so make a tiny one twice a month.
         run: |
