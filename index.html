@@ -44,7 +44,7 @@ dialog h3{margin:0;font-size:22px}dialog p{margin:4px 0 0;color:var(--dim)}dialo
 .past{list-style:none;margin:16px 0 0;padding:0}.past li{padding:11px 0;border-top:1px solid var(--line)}.past span{display:block;color:var(--dim);font-size:15px}
 dialog button{margin-top:16px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 @media(max-width:900px){.tile{flex-basis:calc(33.333% - 10px)}}
-@media(max-width:600px){main{padding:10px 14px;gap:clamp(12px,2.6vh,26px)}.end,.tile .bars{display:none}.logo{font-size:clamp(38px,6.5vh,54px)}
+@media(max-width:600px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;height:100dvh;overflow-y:auto}main{padding:10px 14px;gap:clamp(12px,2.6vh,26px)}.end,.tile .bars{display:none}.logo{font-size:clamp(38px,6.5vh,54px)}
 .now{padding:0 0 0 26px;background:none;border:0;font-size:22px;position:relative}.now:before{content:'';position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--none)}.now.up:before{background:var(--up)}.now.down:before{background:var(--down)}.now.some:before{background:var(--some)}.now small{margin-left:-26px}
 h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh,24px) 6px}.tile,#servers .tile{flex-basis:calc(33.333% - 4px);padding:0;background:none;border:0}
 .top{flex-direction:column;gap:7px;position:relative}.top>svg,.top>img{width:38px;height:38px}.who{width:100%;text-align:center}.who span{display:none}.who b{font-size:14px;font-weight:600}.tile.down b{color:var(--down)}
