@@ -3,7 +3,7 @@
     {
       "id": "jellyfin",
       "name": "Jellyfin",
-      "about": "Movies and shows",
+      "about": "Movies and series",
       "url": "https://tv.spydie.net/health"
     },
     {
@@ -21,7 +21,7 @@
     {
       "id": "requests",
       "name": "Seerr",
-      "about": "Request movies and TV shows",
+      "about": "Request movies and series",
       "url": "https://rqst.spydie.net/api/v1/status"
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "jellyfin-pc",
       "name": "Jellyfin server",
-      "about": "Plays movies and shows"
+      "about": "Plays movies and series"
     },
     {
       "id": "storage",
