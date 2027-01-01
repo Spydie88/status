@@ -43,6 +43,13 @@
       "group": "extras"
     },
     {
+      "id": "aurral",
+      "name": "Aurral",
+      "about": "Request music",
+      "url": "https://aurral.spydie.net/api/health/live",
+      "group": "extras"
+    },
+    {
       "id": "login",
       "name": "Login Server",
       "about": "Signs you in",
