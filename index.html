@@ -29,7 +29,7 @@ h2{font-size:16px;margin:0 0 clamp(5px,1vh,10px);text-align:center;color:var(--d
 .who{flex:1;min-width:0;line-height:1.2}.who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who span{font-size:14px;color:var(--dim)}
 .state{font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:15px}
 .state i{width:10px;height:10px;border-radius:50%;background:var(--none)}
-.state.up{color:var(--up)}.state.up i{background:var(--up)}.state.down{color:var(--down)}.state.down i{background:var(--down);border-radius:2px}.state.unknown{color:var(--dim)}
+.state.up{color:var(--up)}.state.up i{background:var(--up)}.state.down{color:var(--down)}.state.busy{color:#ffb84d}.state.busy i{background:#ffb84d!important}.state.down i{background:var(--down);border-radius:2px}.state.unknown{color:var(--dim)}
 .bars{display:flex;gap:2px;height:10px}.bars i{flex:1;border-radius:2px;background:var(--none)}
 .tile .bars i:nth-child(-n+60){display:none}
 .bars .u{background:var(--up)}.bars .s{background:var(--some)}.bars .d{background:var(--down)}
@@ -112,12 +112,13 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     var word = { up: 'Up', down: 'Down' }[s.state] || 'Not sure', r = el('button', 'tile ' + s.state), top = el('div', 'top'), who = el('div', 'who');
     r.type = 'button'; r.setAttribute('aria-label', info.name + ': ' + word + '. Show more');
     top.innerHTML = ICONS[info.id] || '';
-    who.append(el('b', '', info.short || info.name), el('span', '', info.about));
-    var st = el('div', 'state ' + s.state); st.append(el('i'), document.createTextNode(word));
+    var busy = s.state === 'up' && s.busy; if (busy) word = busy.word;
+    who.append(el('b', '', info.short || info.name), el('span', '', busy && busy.left || info.about));
+    var st = el('div', 'state ' + (busy ? 'busy' : s.state)); st.append(el('i'), document.createTextNode(word));
     top.append(who, st); r.append(top, strip(s));
     r.onclick = function () {
       var bars = strip(s), f = el('div', 'foot'); f.append(el('span', '', bars.text), el('span', '', 'Today'));
-      open(info.name, [el('p', '', why(s) || info.about + '. Up right now.'), bars, f, list((s.incidents || []).slice().reverse().slice(0, 8).map(function (i) { return [info.name, i]; }))]);
+      open(info.name, [el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || info.about + '. Up right now.'), bars, f, list((s.incidents || []).slice().reverse().slice(0, 8).map(function (i) { return [info.name, i]; }))]);
     };
     return r;
   }
@@ -151,7 +152,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
       var all = Object.assign({}, last.services);
       Object.keys(live.services).forEach(function (k) {
         var n = live.services[k], s = all[k]; if (n.state === 'unknown' || !s) return;
-        all[k] = Object.assign({}, s, { state: n.state, why: n.why || '' }, n.state === s.state ? {} : { since: null });
+        all[k] = Object.assign({}, s, { state: n.state, why: n.why || '', busy: n.busy }, n.state === s.state ? {} : { since: null });
       });
       data = Object.assign({}, last, { services: all, checked: new Date(live.got - Math.max(0, live.age) * 1000).toISOString() });
     }
