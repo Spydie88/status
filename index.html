@@ -43,6 +43,7 @@ dialog h3{margin:0;font-size:22px}dialog p{margin:4px 0 0;color:var(--dim)}dialo
 .foot{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-top:6px}
 .past{list-style:none;margin:16px 0 0;padding:0}.past li{padding:11px 0;border-top:1px solid var(--line)}.past span{display:block;color:var(--dim);font-size:15px}
 dialog button{margin-top:16px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(84vh,720px);max-height:min(84dvh,720px)}dialog>*{flex:none}dialog .past{flex:0 1 auto;min-height:90px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}@media(max-width:600px){dialog .past{max-height:clamp(170px,36vh,330px);max-height:clamp(170px,36dvh,330px)}}dialog .past.deep{padding-bottom:24px;-webkit-mask:linear-gradient(#000 calc(100% - 32px),transparent);mask:linear-gradient(#000 calc(100% - 32px),transparent)}
 @media(max-width:900px){.tile{flex-basis:calc(33.333% - 10px)}}
 @media(max-width:600px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;height:100dvh;overflow-y:auto}main{padding:10px 14px;gap:clamp(12px,2.6vh,26px)}.end,.tile .bars{display:none}.logo{font-size:clamp(38px,6.5vh,54px)}
 .now{padding:0 0 0 26px;background:none;border:0;font-size:22px;position:relative}.now:before{content:'';position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--none)}.now.up:before{background:var(--up)}.now.down:before{background:var(--down)}.now.some:before{background:var(--some)}.now small{margin-left:-26px}
@@ -104,7 +105,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
   }
   function open(title, parts) {
     var d = $('more'), t = el('h3', '', title), c = el('button', '', 'Close'); t.id = 'moret'; c.type = 'button'; c.onclick = function () { d.close(); };
-    d.replaceChildren.apply(d, [t].concat(parts, c)); d.showModal(); c.focus();
+    d.replaceChildren.apply(d, [t].concat(parts, c)); d.showModal(); c.focus(); var l = d.querySelector('.past'); if (l) { l.scrollTop = 0; l.classList.toggle('deep', l.scrollHeight > l.clientHeight + 1); if (l.classList.contains('deep')) { l.tabIndex = 0; l.setAttribute('role', 'group'); l.setAttribute('aria-label', 'Past problems'); } }
   }
   $('more').addEventListener('click', function (e) { if (e.target === this) this.close(); });
   function row(info, s) {
@@ -118,7 +119,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     top.append(who, st); r.append(top, strip(s));
     r.onclick = function () {
       var bars = strip(s), f = el('div', 'foot'); f.append(el('span', '', bars.text), el('span', '', 'Today'));
-      open(info.name, [el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || info.about + '. ' + (s.state === 'up' && s.fine ? 'Up, and the drives are healthy.' : 'Up right now.')), bars, f, list((s.incidents || []).slice().sort(function (a, b) { return new Date(b.start) - new Date(a.start); }).slice(0, 30).map(function (i) { return [info.name, i]; }))]);
+      open(info.name, [el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || info.about + '. ' + (s.state === 'up' && s.fine ? 'Up, and the drives are healthy.' : 'Up right now.')), bars, f, list((s.incidents || []).slice().sort(function (a, b) { return new Date(b.start) - new Date(a.start); }).slice(0, 100).map(function (i) { return [info.name, i]; }))]);
     };
     return r;
   }
@@ -139,7 +140,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     var past = [];
     Object.keys(names).forEach(function (k) { ((all[k] || {}).incidents || []).forEach(function (i) { past.push([k, i]); }); });
     past.sort(function (a, b) { return a[1].start < b[1].start ? 1 : -1; });
-    $('pastbtn').onclick = function () { open('Past problems', [list(past.slice(0, 12).map(function (p) { return [names[p[0]], p[1]]; }))]); };
+    $('pastbtn').onclick = function () { open('Past problems', [list(past.slice(0, 200).map(function (p) { return [names[p[0]], p[1]]; }))]); };
     $('end').textContent = 'Updates by itself. It\u2019s also checked from outside the house, so this page works even when The Server is down. Tap anything for more.';
   }
   var cfg, last, live, shown;
