@@ -1,0 +1,28 @@
+name: Test the Discord message
+# Runs when this file is changed, or by hand. Sends one test message.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/discord-test.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send a test message
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, tell
+          hook = os.environ["DISCORD_WEBHOOK"].strip()
+          assert hook.startswith("https://discord.com/api/webhooks/"), "The saved link is not a Discord webhook"
+          m = tell.message([{"id": "x", "name": "x", "state": "up", "since": "2026-12-31T00:00:00+00:00"}])
+          m["embeds"] = [{"title": "Test message", "description": "You'll get a message here when something on The Server goes down or comes back up.", "color": tell.GREEN, "url": "https://status.spydie.net"}]
+          r = urllib.request.Request(hook, json.dumps(m).encode(), {"Content-Type": "application/json", "User-Agent": "the-server-status"})
+          print("sent", urllib.request.urlopen(r, timeout=20).status)
+          PY
