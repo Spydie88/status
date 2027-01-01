@@ -31,6 +31,11 @@ jobs:
           git config user.name "status" && git config user.email "status@users.noreply.github.com"
           git add data.json && git commit -qm "Latest check"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" data
+      - name: Tell Discord
+        # The address is kept in the repo's secrets. Without it, or if Discord is down, nothing happens and the check still counts.
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 tell.py || true
       - name: Stay awake
         # GitHub stops timed jobs after 60 days without changes, so make a tiny one twice a month.
         run: |
