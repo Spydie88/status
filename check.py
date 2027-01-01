@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 KEEP_DAYS = 90
 now = datetime.now(timezone.utc)
+news = []  # what went down or came back this time, for Discord (tell.py)
 
 
 def ask(url, tries=3, wait=12):
@@ -50,8 +51,11 @@ def record(data, sid, state, ms=None, why=""):
         last = s["incidents"][0] if s["incidents"] else None
         if state == "down" and not (last and not last.get("end")):
             s["incidents"].insert(0, {"start": data["checked"], "why": why})
+            if was:
+                news.append({"id": sid, "state": "down", "why": why})
         elif state == "up" and last and not last.get("end"):
             last["end"] = data["checked"]
+            news.append({"id": sid, "state": "up", "since": last["start"]})
     oldest = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
     s["days"] = {d: v for d, v in s["days"].items() if d > oldest}
     s["incidents"] = [i for i in s["incidents"] if not i.get("end") or i["end"][:10] > oldest][:50]
@@ -92,6 +96,8 @@ def main(path):
             record(data, machine["id"], "unknown", None, "Can't check right now")
 
     json.dump(data, open(path, "w"), separators=(",", ":"))
+    names = {s["id"]: s["name"] for s in config["services"] + config["home_servers"]}
+    json.dump([dict(n, name=names.get(n["id"], "Web server")) for n in news], open("news.json", "w"))
     print({k: (v["state"], v["ms"], v["why"]) for k, v in data["services"].items()})
 
 
