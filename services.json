@@ -25,7 +25,7 @@
       "id": "requests",
       "name": "Seerr",
       "about": "Request movies and series",
-      "url": "https://rqst.spydie.net/api/v1/status",
+      "url": "https://theserver.spydie.net/health/requests",
       "group": "extras"
     },
     {
