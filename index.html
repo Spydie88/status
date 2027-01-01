@@ -112,13 +112,13 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     var word = { up: 'Up', down: 'Down' }[s.state] || 'Not sure', r = el('button', 'tile ' + s.state), top = el('div', 'top'), who = el('div', 'who');
     r.type = 'button'; r.setAttribute('aria-label', info.name + ': ' + word + '. Show more');
     top.innerHTML = ICONS[info.id] || '';
-    var busy = s.state === 'up' && s.busy; if (busy) word = busy.word;
+    var busy = s.state === 'up' && s.busy; if (busy) word = busy.word; else if (s.state === 'up' && s.fine) word = s.fine;
     who.append(el('b', '', info.short || info.name), el('span', '', busy && busy.left || info.about));
     var st = el('div', 'state ' + (busy ? 'busy' : s.state)); st.append(el('i'), document.createTextNode(word));
     top.append(who, st); r.append(top, strip(s));
     r.onclick = function () {
       var bars = strip(s), f = el('div', 'foot'); f.append(el('span', '', bars.text), el('span', '', 'Today'));
-      open(info.name, [el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || info.about + '. Up right now.'), bars, f, list((s.incidents || []).slice().reverse().slice(0, 8).map(function (i) { return [info.name, i]; }))]);
+      open(info.name, [el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || info.about + '. ' + (s.state === 'up' && s.fine ? 'Up, and the drives are healthy.' : 'Up right now.')), bars, f, list((s.incidents || []).slice().reverse().slice(0, 8).map(function (i) { return [info.name, i]; }))]);
     };
     return r;
   }
@@ -151,7 +151,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
       var all = Object.assign({}, last.services);
       Object.keys(live.services).forEach(function (k) {
         var n = live.services[k], s = all[k]; if (n.state === 'unknown' || !s) return;
-        all[k] = Object.assign({}, s, { state: n.state, why: n.why || '', busy: n.busy }, n.state === s.state ? {} : { since: null });
+        all[k] = Object.assign({}, s, { state: n.state, why: n.why || '', busy: n.busy, fine: n.fine }, n.state === s.state ? {} : { since: null });
       });
       data = Object.assign({}, last, { services: all, checked: new Date(live.got - Math.max(0, live.age) * 1000).toISOString() });
     }
