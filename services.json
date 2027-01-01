@@ -3,56 +3,56 @@
     {
       "id": "jellyfin",
       "name": "Jellyfin",
-      "about": "Movies and Series",
+      "about": "movies and series",
       "url": "https://tv.spydie.net/health",
       "group": "media"
     },
     {
       "id": "navidrome",
       "name": "Navidrome",
-      "about": "Music",
+      "about": "music",
       "url": "https://tunes.spydie.net/ping",
       "group": "media"
     },
     {
       "id": "audiobookshelf",
       "name": "Audiobookshelf",
-      "about": "Audiobooks",
+      "about": "audiobooks",
       "url": "https://books.spydie.net/healthcheck",
       "group": "media"
     },
     {
       "id": "komga",
       "name": "Komga",
-      "about": "Comics",
+      "about": "comics",
       "url": "https://comics.spydie.net/actuator/health",
       "group": "media"
     },
     {
       "id": "requests",
       "name": "Seerr",
-      "about": "Request Movies and Series",
+      "about": "request movies and series",
       "url": "https://theserver.spydie.net/health/requests",
       "group": "extras"
     },
     {
       "id": "readmeabook",
       "name": "ReadMeABook",
-      "about": "Request Audiobooks",
+      "about": "request audiobooks",
       "url": "https://rmab.spydie.net/api/health",
       "group": "extras"
     },
     {
       "id": "aurral",
       "name": "Aurral",
-      "about": "Request Music",
+      "about": "request music",
       "url": "https://aurral.spydie.net/api/health/live",
       "group": "extras"
     },
     {
       "id": "login",
       "name": "Login Server",
-      "about": "Signs You In",
+      "about": "signs you in",
       "url": "https://spydie.net/-/health/live/",
       "group": "servers",
       "short": "Login"
@@ -60,7 +60,7 @@
     {
       "id": "invites",
       "name": "Invites",
-      "about": "New Accounts",
+      "about": "new accounts",
       "url": "https://invites.spydie.net/health",
       "group": "extras"
     }
@@ -68,7 +68,7 @@
   "web_server": {
     "id": "web",
     "name": "Web Server",
-    "about": "Websites, Books, Music",
+    "about": "websites, books, music",
     "short": "Web"
   },
   "home_file": "https://invites.spydie.net/static/jsons/home.dat",
@@ -76,13 +76,13 @@
     {
       "id": "jellyfin-pc",
       "name": "Jellyfin Server",
-      "about": "Plays Movies and Series",
+      "about": "plays movies and series",
       "short": "Jellyfin"
     },
     {
       "id": "storage",
       "name": "Storage Server",
-      "about": "Holds all the media",
+      "about": "holds all the media",
       "short": "Storage"
     }
   ],

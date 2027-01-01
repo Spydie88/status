@@ -119,7 +119,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     top.append(who, st); r.append(top, strip(s));
     r.onclick = function () {
       var bars = strip(s), f = el('div', 'foot'); f.append(el('span', '', bars.text), el('span', '', 'Today'));
-      open(info.name, [el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || info.about + '. ' + (s.state === 'up' && s.fine ? 'Up, and the drives are healthy.' : 'Up right now.')), bars, f, el('h4', '', 'Past problems'), list((s.incidents || []).slice().sort(function (a, b) { return new Date(b.start) - new Date(a.start); }).slice(0, 100).map(function (i) { return [info.name, i]; }))]);
+      open(info.name, [el('p', '', info.about), el('p', '', busy ? busy.word + '. ' + busy.note + (busy.left ? ' ' + busy.left + '.' : '') : why(s) || (s.state === 'up' && s.fine ? 'Up, and the drives are healthy.' : 'Up right now.')), bars, f, el('h4', '', 'Past problems'), list((s.incidents || []).slice().sort(function (a, b) { return new Date(b.start) - new Date(a.start); }).slice(0, 100).map(function (i) { return [info.name, i]; }))]);
     };
     return r;
   }
