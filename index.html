@@ -134,22 +134,43 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     else if (!bad.length) { cls = 'up'; msg = 'Everything is up'; }
     else if (bad.length >= cfg.services.length) { cls = 'down'; msg = 'The Server is down'; }
     else { cls = 'some'; msg = bad.length === 1 ? bad[0] + ' is down' : bad.length === 2 ? bad.join(' and ') + ' are down' : bad.length + ' things are down'; }
-    now.className = 'now ' + cls; var tick = el('small'), at = new Date(data.checked); now.replaceChildren(document.createTextNode(msg), tick);
-    clearInterval(draw.t); var count = function () { var x = Date.now() - at; tick.textContent = 'Last updated: ' + (x < 2000 ? 'just now' : x < 60000 ? Math.round(x / 1000) + ' seconds ago' : span(x) + ' ago'); }; count(); draw.t = setInterval(count, 1000);
+    now.className = 'now ' + cls; var tick = el('small'), at = draw.at = new Date(data.checked); now.replaceChildren(document.createTextNode(msg), tick);
+    clearInterval(draw.t); var count = function () { var x = Date.now() - draw.at; tick.textContent = 'Last updated: ' + (x < 2000 ? 'just now' : x < 60000 ? Math.round(x / 1000) + ' seconds ago' : span(x) + ' ago'); }; count(); draw.t = setInterval(count, 1000);
     var past = [];
     Object.keys(names).forEach(function (k) { ((all[k] || {}).incidents || []).forEach(function (i) { past.push([k, i]); }); });
     past.sort(function (a, b) { return a[1].start < b[1].start ? 1 : -1; });
     $('pastbtn').onclick = function () { open('Past problems', [list(past.slice(0, 12).map(function (p) { return [names[p[0]], p[1]]; }))]); };
-    $('end').textContent = 'Checked from outside the house, so this page works even when The Server is down. Tap anything for more.';
+    $('end').textContent = 'Updates by itself. It\u2019s also checked from outside the house, so this page works even when The Server is down. Tap anything for more.';
   }
-  var cfg;
+  var cfg, last, live, shown;
+  // The Server says how everything is every few seconds. If it can't be reached, the check from outside the house is what shows.
+  function show() {
+    if (!cfg || !last) return;
+    var data = last, fresh = live && Date.now() - live.got < 60000;
+    if (fresh) {
+      var all = Object.assign({}, last.services);
+      Object.keys(live.services).forEach(function (k) {
+        var n = live.services[k], s = all[k]; if (n.state === 'unknown' || !s) return;
+        all[k] = Object.assign({}, s, { state: n.state, why: n.why || '' }, n.state === s.state ? {} : { since: null });
+      });
+      data = Object.assign({}, last, { services: all, checked: new Date(live.got - Math.max(0, live.age) * 1000).toISOString() });
+    }
+    var key = last.checked + JSON.stringify(fresh ? live.services : 0);
+    if (key === shown) draw.at = new Date(data.checked); else { shown = key; draw(cfg, data); }
+  }
+  function now() {
+    if (document.hidden) return;
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 8000);
+    fetch(window.TEST_LIVE || 'https://theserver.spydie.net/health/all', { cache: 'no-store', credentials: 'omit', signal: stop.signal }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (n) { n.got = Date.now(); live = n; }).catch(function () {}).then(function () { clearTimeout(t); show(); });
+  }
   function load() {
     Promise.all([cfg || fetch('services.json').then(function (r) { return r.json(); }), fetch(DATA + '?' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })])
-      .then(function (a) { cfg = a[0]; draw(cfg, a[1]); })
+      .then(function (a) { cfg = a[0]; last = a[1]; show(); })
       .catch(function () { if (!cfg || $('now').textContent === 'Checking…') { $('now').className = 'now'; $('now').textContent = 'Can’t load the latest check. Try again in a minute.'; } });
   }
-  load(); setInterval(load, 60000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  load(); setInterval(load, 60000); now(); setInterval(now, 10000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { load(); now(); } });
 })();
 </script>
 </body>
