@@ -37,10 +37,11 @@
     },
     {
       "id": "login",
-      "name": "Login server",
+      "name": "Login Server",
       "about": "Signs you in",
       "url": "https://spydie.net/-/health/live/",
-      "group": "servers"
+      "group": "servers",
+      "short": "Login"
     },
     {
       "id": "invites",
@@ -52,30 +53,33 @@
   ],
   "web_server": {
     "id": "web",
-    "name": "Web server",
-    "about": "Websites, books, music"
+    "name": "Web Server",
+    "about": "Websites, books, music",
+    "short": "Web"
   },
   "home_file": "https://invites.spydie.net/static/jsons/home.dat",
   "home_servers": [
     {
       "id": "jellyfin-pc",
-      "name": "Jellyfin server",
-      "about": "Plays movies and series"
+      "name": "Jellyfin Server",
+      "about": "Plays movies and series",
+      "short": "Jellyfin"
     },
     {
       "id": "storage",
-      "name": "Storage server",
-      "about": "Holds all the media"
+      "name": "Storage Server",
+      "about": "Holds all the media",
+      "short": "Storage"
     }
   ],
   "groups": [
     {
       "id": "media",
-      "name": "Watch and listen"
+      "name": "Watch and Listen"
     },
     {
       "id": "extras",
-      "name": "Requests and invites"
+      "name": "Requests and Invites"
     }
   ]
 }

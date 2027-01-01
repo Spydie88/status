@@ -57,8 +57,8 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
 <main>
 <header><a class="logo" href="https://theserver.spydie.net/" aria-label="Go to The Server">The <b>Server</b></a><h1>The Server status</h1></header>
 <div class="now" id="now" role="status">Checking…</div>
-<section><h2>Watch and listen</h2><div class="grid" id="media"></div></section>
-<section><h2>Requests and invites</h2><div class="grid" id="extras"></div></section>
+<section><h2>Watch and Listen</h2><div class="grid" id="media"></div></section>
+<section><h2>Requests and Invites</h2><div class="grid" id="extras"></div></section>
 <section><h2>Servers</h2><div class="grid" id="servers"></div></section>
 <div class="links"><a class="main" href="https://tv.spydie.net/" target="_blank" rel="noopener">Open Jellyfin</a><a href="https://theserver.spydie.net/donate" target="_blank" rel="noopener">Donate</a><button type="button" id="pastbtn">Past problems</button></div>
 <p class="end" id="end"></p>
@@ -112,7 +112,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     var word = { up: 'Up', down: 'Down' }[s.state] || 'Not sure', r = el('button', 'tile ' + s.state), top = el('div', 'top'), who = el('div', 'who');
     r.type = 'button'; r.setAttribute('aria-label', info.name + ': ' + word + '. Show more');
     top.innerHTML = ICONS[info.id] || '';
-    who.append(el('b', '', info.name), el('span', '', info.about));
+    who.append(el('b', '', info.short || info.name), el('span', '', info.about));
     var st = el('div', 'state ' + s.state); st.append(el('i'), document.createTextNode(word));
     top.append(who, st); r.append(top, strip(s));
     r.onclick = function () {
