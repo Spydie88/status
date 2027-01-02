@@ -18,14 +18,15 @@ def long(start):
 
 
 def message(news):
+    cards = [{"title": "The power is out" if n["state"] == "down" else "The power is back", "description": n["why"], "color": RED if n["state"] == "down" else GREEN} for n in news if n["id"] == "power"]
+    news = [n for n in news if n["id"] != "power"]
     down, up = [n for n in news if n["state"] == "down"], [n for n in news if n["state"] == "up"]
-    cards = []
     for group, color, title in ((down, RED, "is down"), (up, GREEN, "is back up")):
         if not group:
             continue
         web = [n for n in group if n["id"] == "web"]
         if web:  # everything else sits behind the web server, so one line says it all
-            text = "Everything else is down with it." if group is down else f"It was down for {long(web[0]['since'])}. Everything else is being checked."
+            text = (web[0].get("note") or "Everything else is down with it.") if group is down else f"It was down for {long(web[0]['since'])}" + (f": {web[0]['why'][0].lower() + web[0]['why'][1:]}." if web[0].get("why") else ".")
             cards.append({"title": f"Web server {title}", "description": text, "color": color})
             group = [n for n in group if n["id"] != "web"] if group is up else []
         if len(group) == 1:

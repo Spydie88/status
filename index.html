@@ -18,7 +18,7 @@ header{text-align:center}
 .logo{display:inline-block;font:700 clamp(38px,8.5vh,76px)/1.15 D,cursive;transform:rotate(-5deg);white-space:nowrap;color:var(--ink);text-decoration:none;padding:0 8px}.logo b{color:var(--blue)}.four{display:flex;justify-content:center;gap:clamp(14px,1.9vh,22px);margin-top:clamp(4px,1.2vh,14px);line-height:0}.four img{width:clamp(22px,3.6vh,34px);height:clamp(22px,3.6vh,34px);object-fit:contain}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .now{align-self:center;border-radius:14px;padding:clamp(7px,1.3vh,14px) 24px;background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--none);font-size:20px;font-weight:700;line-height:1.25;text-align:center}
-.now small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+.now small{display:block;max-width:420px;margin:4px auto 0;text-wrap:balance;font-size:14px;font-weight:400;color:var(--dim)}
 .now.up{border-bottom-color:var(--up)}.now.down{border-bottom-color:var(--down)}.now.some{border-bottom-color:var(--some)}
 h2{font-size:16px;margin:0 0 clamp(5px,1vh,10px);text-align:center;color:var(--dim)}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(7px,1.2vh,14px)}
@@ -47,7 +47,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:calc(
 dialog .past.deep{padding-bottom:24px;-webkit-mask:linear-gradient(#000 calc(100% - 32px),transparent);mask:linear-gradient(#000 calc(100% - 32px),transparent)}
 @media(max-width:900px){.tile{flex-basis:calc(50% - 7px)}}
 @media(max-width:600px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;height:100dvh;overflow-y:auto}main{padding:10px 14px;gap:clamp(12px,2.6vh,26px)}.end,.tile .bars{display:none}.logo{font-size:clamp(38px,6.5vh,54px)}
-.now{padding:0 0 0 26px;background:none;border:0;font-size:22px;position:relative}.now:before{content:'';position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--none)}.now.up:before{background:var(--up)}.now.down:before{background:var(--down)}.now.some:before{background:var(--some)}.now small{margin-left:-26px}
+.now{padding:0 0 0 26px;background:none;border:0;font-size:22px;position:relative}.now:before{content:'';position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--none)}.now.up:before{background:var(--up)}.now.down:before{background:var(--down)}.now.some:before{background:var(--some)}.now small{margin-left:-26px;max-width:340px}
 h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh,24px) 6px}.tile{flex-basis:calc(50% - 3px);padding:0;background:none;border:0}#servers{gap:6px 4px}#servers .tile{flex-basis:calc(25% - 3px)}#servers .who b{font-size:13px}
 .top{flex-direction:column;gap:7px;position:relative}.top>svg,.top>img{width:38px;height:38px}.who{width:100%;text-align:center}.who span{display:none}.who b{font-size:14px;font-weight:600}.tile.down b{color:var(--down)}
 .state{position:absolute;top:-2px;left:calc(50% + 16px);font-size:0;gap:0}.state i{width:12px;height:12px;box-shadow:0 0 0 3px var(--bg)}
@@ -143,9 +143,9 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     var now = $('now'), age = Date.now() - new Date(data.checked), msg, cls;
     if (age > 45 * 60000) { cls = ''; msg = 'Waiting for a new check'; }
     else if (!bad.length) { cls = 'up'; msg = 'Everything is up'; }
-    else if (bad.length >= cfg.services.length) { cls = 'down'; msg = 'The Server is down'; }
+    else if (bad.length >= cfg.services.length || (all.web || {}).state === 'down') { cls = 'down'; msg = 'The Server is down'; }
     else { cls = 'some'; msg = bad.length === 1 ? bad[0] + ' is down' : bad.length === 2 ? bad.join(' and ') + ' are down' : bad.length + ' things are down'; }
-    now.className = 'now ' + cls; now.textContent = msg;
+    now.className = 'now ' + cls; now.textContent = msg; if (data.note && cls !== '') now.append(el('small', '', data.note));
     var past = [];
     Object.keys(names).forEach(function (k) { ((all[k] || {}).incidents || []).forEach(function (i) { past.push([k, i]); }); });
     past.sort(function (a, b) { return a[1].start < b[1].start ? 1 : -1; });
@@ -163,9 +163,9 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
         var n = live.services[k], s = all[k]; if (n.state === 'unknown') return; s = s || { days: {}, incidents: [] };
         all[k] = Object.assign({}, s, { state: n.state, why: n.why || '', busy: n.busy, fine: n.fine }, n.state === s.state ? {} : { since: null });
       });
-      data = Object.assign({}, last, { services: all, checked: new Date(live.got - Math.max(0, live.age) * 1000).toISOString() });
+      data = Object.assign({}, last, { note: live.power === 'battery' ? 'The power is out at home. Everything is running on batteries' + (live.left ? ', with about ' + live.left + ' minutes left.' : '.') : '', services: all, checked: new Date(live.got - Math.max(0, live.age) * 1000).toISOString() });
     }
-    var key = last.checked + JSON.stringify(fresh ? live.services : 0) + (Date.now() - new Date(data.checked) > 45 * 60000);
+    var key = last.checked + JSON.stringify(fresh ? [live.services, live.power, live.left] : 0) + (Date.now() - new Date(data.checked) > 45 * 60000);
     if (key !== shown) { shown = key; draw(cfg, data); }
   }
   function now() {
