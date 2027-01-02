@@ -113,7 +113,7 @@ h2{font-size:15px;margin-bottom:clamp(8px,1.6vh,16px)}.grid{gap:clamp(10px,2.4vh
     var word = { up: 'Up', down: 'Down' }[s.state] || 'Not sure', r = el('button', 'tile ' + s.state), top = el('div', 'top'), who = el('div', 'who');
     r.type = 'button'; r.setAttribute('aria-label', info.name + ': ' + word + '. Show more');
     top.innerHTML = ICONS[info.id] || '';
-    var busy = s.state === 'up' && s.busy; if (busy) word = busy.word; else if (s.state === 'up' && s.fine) word = s.fine;
+    var busy = s.state === 'up' && s.busy; if (busy) word = busy.word;
     who.append(el('b', '', info.short || info.name), el('span', '', busy && busy.left || info.about));
     var st = el('div', 'state ' + (busy ? 'busy' : s.state)); st.append(el('i'), document.createTextNode(word));
     top.append(who, st); r.append(top, strip(s));
